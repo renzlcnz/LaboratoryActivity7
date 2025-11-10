@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDCCS Pharmacy - Staff Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Jura:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/login_styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1 class="logo-title">JDCCS Pharmacy</h1>
+            <h2>Staff Login</h2>
+
+            <form id="staff-login-form" onsubmit="event.preventDefault(); validateLogin();">
+
+                <div class="form-group">
+                    <label for="employee-id">Employee ID (Required)</label>
+                    <input type="text" id="employee-id" name="employeeId" placeholder="Your Pharmacist/Staff ID" required>
+                </div>
+
+                <div class="form-group password-group">
+                    <label for="password">Password (Required)</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="8">
+                        <button type="button" class="toggle-password" onclick="togglePassword()" aria-label="Toggle password visibility">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="eye-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <small class="helper-text" id="password-error" style="color: red; display: none;">Password must be at least 8 characters long.</small>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="remember-me" name="rememberMe">
+                    <label for="remember-me">Remember Me</label>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="login-btn">Login to System</button>
+                </div>
+            </form>
+
+            <a href="#" onclick="openForgotPopup()">Forgot Password?</a>
+        </div>
+    </div>
+
+    <!-- Forgot Password Popup -->
+    <div id="forgot-popup" class="modal">
+        <div class="modal-content">
+            <h3>Forgot Password</h3>
+            <p>Please enter your Employee ID to reset your password:</p>
+            <input type="text" id="forgot-id" placeholder="Enter Employee ID">
+            <div class="modal-buttons">
+                <button onclick="submitForgot()">Submit</button>
+                <button class="cancel" onclick="closeForgotPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Validate login
+        function validateLogin() {
+            const idInput = document.getElementById('employee-id');
+            const passwordInput = document.getElementById('password');
+            const passwordError = document.getElementById('password-error');
+            
+            if (passwordInput.value.length < 8) {
+                passwordError.style.display = 'block';
+                return false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+
+            if (idInput.checkValidity() && passwordInput.checkValidity()) {
+                alert("Login successful! Redirecting to POS...");
+                window.location.href = 'pos_checkout.html';
+            }
+        }
+
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.querySelector('.eye-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.967 9.967 0 012.01-3.165M9.88 9.88l4.24 4.24M3 3l18 18"/>';
+            } else {
+                passwordInput.type = 'password';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />';
+            }
+        }
+
+        // Forgot Password Popup
+        function openForgotPopup() {
+            document.getElementById('forgot-popup').style.display = 'flex';
+        }
+
+        function closeForgotPopup() {
+            document.getElementById('forgot-popup').style.display = 'none';
+        }
+
+        function submitForgot() {
+            const forgotId = document.getElementById('forgot-id').value;
+            if (forgotId.trim() === '') {
+                alert('Please enter your Employee ID.');
+                return;
+            }
+            alert('Password reset instructions have been sent.');
+            closeForgotPopup();
+        }
+    </script>
+</body>
+</html>

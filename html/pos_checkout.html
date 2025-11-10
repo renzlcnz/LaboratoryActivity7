@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDCCS Pharmacy - POS Checkout</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Jura:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ✅ Blue gradient popup styling */
+        #checkout-success-popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        #checkout-success-popup .popup-content {
+            background: linear-gradient(135deg, #007bff, #00aaff);
+            color: white;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: fadeInScale 0.3s ease-out;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #checkout-success-popup h2 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        #checkout-success-popup p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        #checkout-success-popup button {
+            background: white;
+            color: #007bff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        #checkout-success-popup button:hover {
+            background: #f0f0f0;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div>
+                <h2>JDCCS PHARMACY</h2>
+                <a href="#dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="pos_checkout.html" class="active"><i class="fas fa-shopping-cart"></i> POS</a>
+                <a href="inventory_list.html"><i class="fas fa-boxes"></i> Inventory</a> 
+            </div>
+
+            <a href="login_form.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+
+        <div class="content">
+            <div class="header">
+                <h1>Point of Sales</h1>
+            </div>
+
+            <div class="pos-layout">
+                <div class="product-list-panel">
+                    
+                    <input type="text" id="medicine-search" class="search-input" placeholder="Search Medicine Name">
+
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th>MEDICINE NAME</th>
+                                <th>PRICE</th>
+                                <th>STOCK</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #777; padding: 30px;">
+                                    Inventory is empty. Please add products via the Inventory screen.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="orders-panel">
+                    <h2>Orders</h2>
+                    
+                    <div id="orders-list" class="orders-list">
+                        <p style="text-align: center; color: #777;">Order is empty</p>
+                    </div>
+
+                    <div class="summary-block">
+                        <div class="summary-line"><span>Subtotal</span><span id="subtotal">₱0.00</span></div>
+                        <div class="summary-line"><span>Discount</span><span id="discount-display">₱0.00</span></div>
+                        
+                        <div class="total-line"><span>Total :</span><span id="final-total">₱0.00</span></div>
+                        
+                        <button type="button" class="checkout-btn" onclick="handleCheckoutSubmission()">Checkout</button>
+                    </div>
+
+                    <form id="checkout-form" onsubmit="event.preventDefault(); validateCheckoutForm();" style="display:none;">
+                        <input type="email" id="customer-email" name="customerEmail" value="a@a.com" required>
+                        <select id="payment-method" name="paymentMethod" required><option value="cash" selected></select>
+                        <input type="radio" name="discount" value="none" checked>
+                        <input type="checkbox" id="confirm-order" name="confirmOrder" checked>
+                        <input type="hidden" name="orderData" id="order-data" value="">
+                        <input type="hidden" name="staffId" value="anonymous_staff">
+                        <input type="hidden" name="transactionTime" value="">
+                        <button type="reset" class="reset-btn">Cancel/Reset</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Checkout Success Popup -->
+    <div id="checkout-success-popup">
+        <div class="popup-content">
+            <h2><i class="fas fa-check-circle"></i> Checkout Successful!</h2>
+            <p id="checkout-success-message">Your order has been processed successfully.</p>
+            <button onclick="closeCheckoutSuccessPopup()">OK</button>
+        </div>
+    </div>
+
+    <script src="../js/pos_checkout.js"></script>
+
+    <script>
+        // ✅ Popup Functions
+        function showCheckoutSuccess(totalAmount) {
+            const popup = document.getElementById('checkout-success-popup');
+            const message = document.getElementById('checkout-success-message');
+            message.textContent = `Your order has been processed successfully. Total: ${totalAmount}`;
+            popup.style.display = 'flex';
+        }
+
+        function closeCheckoutSuccessPopup() {
+            document.getElementById('checkout-success-popup').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

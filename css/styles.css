@@ -1,0 +1,412 @@
+/* =============================
+   GLOBAL STYLE
+============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f5f8fc;
+    color: #333;
+    display: flex;
+    height: 100vh;
+}
+
+/* =============================
+   SIDEBAR
+============================= */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #007bff, #00aaff);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 20px;
+    position: fixed;
+    height: 100%;
+    left: 0;
+    top: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    font-family: 'Jura', sans-serif;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.4em;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background 0.2s ease-in-out;
+    font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.logout-link {
+    background: rgba(255, 255, 255, 0.15);
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* =============================
+   MAIN CONTENT
+============================= */
+.main-container {
+    display: flex;
+    width: 100%;
+}
+
+.content {
+    margin-left: 250px;
+    padding: 30px 40px;
+    width: calc(100% - 250px);
+}
+
+.header h1 {
+    font-family: 'Jura', sans-serif;
+    color: #007bff;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+}
+
+/* =============================
+   TABLE STYLES
+============================= */
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.product-table th,
+.product-table td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+}
+
+/* New: Center-align data columns except the first one (medicine name) */
+.product-table tr td:not(:first-child) {
+    text-align: center;
+}
+/* New: Ensure header columns are also center-aligned except the first one */
+.product-table tr th:not(:first-child) {
+    text-align: center;
+}
+
+.product-table th {
+    background: #f0f6ff;
+    font-weight: 700;
+    color: #005fcc;
+}
+
+.product-table tr:hover td {
+    background: #f9fbff;
+}
+
+/* =============================
+   SEARCH BAR + CONTROLS
+============================= */
+.search-input {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    width: 240px;
+    transition: border 0.2s;
+}
+
+.search-input:focus {
+    border-color: #007bff;
+}
+
+.status-dropdown {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+.list-controls-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* =============================
+   BUTTONS
+============================= */
+.submit-btn,
+.checkout-btn,
+.modal-submit-btn {
+    background: linear-gradient(135deg, #007bff, #00aaff);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.submit-btn:hover,
+.checkout-btn:hover,
+.modal-submit-btn:hover {
+    background: linear-gradient(135deg, #006ae6, #0099e0);
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #007bff, #00aaff);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+    background: linear-gradient(135deg, #006ae6, #0099e0);
+}
+
+.remove-btn {
+    background: none;
+    color: #d9534f;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+.remove-btn:hover {
+    color: #c9302c;
+}
+
+.reset-btn {
+    background: #ccc;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #333;
+}
+
+.reset-btn:hover {
+    background: #bbb;
+}
+
+/* =============================
+   POS LAYOUT
+============================= */
+.pos-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.orders-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.orders-panel h2 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.orders-list {
+    min-height: 180px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    background: #f9f9f9;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+/* =============================
+   SUMMARY BLOCK
+============================= */
+.summary-block {
+    background: #f9fbff;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.summary-line,
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.total-line span:last-child {
+    font-size: 1.3em;
+    color: #007bff;
+    font-weight: 700;
+}
+
+/* =============================
+   MODAL STYLING (Inventory Add/Edit)
+============================= */
+.modal-container {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content-wrapper {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 35px;
+    width: 420px;
+    max-width: 90%;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    animation: fadeInScale 0.25s ease-out;
+}
+
+.modal-content-wrapper h2 {
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-form .form-group {
+    margin-bottom: 15px;
+}
+
+.modal-form input,
+.modal-form select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: 0.2s;
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+    border-color: #007bff;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: #777;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+/* =============================
+   ANIMATIONS
+============================= */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* =============================
+   CHECKOUT SUCCESS POPUP
+============================= */
+#checkout-success-popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#checkout-success-popup .popup-content {
+    background: linear-gradient(135deg, #007bff, #00aaff);
+    color: white;
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: fadeInScale 0.3s ease-out;
+    font-family: 'Inter', sans-serif;
+}
+
+#checkout-success-popup h2 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+}
+
+#checkout-success-popup p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+#checkout-success-popup button {
+    background: white;
+    color: #007bff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+#checkout-success-popup button:hover {
+    background: #f0f0f0;
+}
+
+/* =============================
+   SCROLLBAR (for Orders list)
+============================= */
+.orders-list::-webkit-scrollbar {
+    width: 6px;
+}
+.orders-list::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 6px;
+}

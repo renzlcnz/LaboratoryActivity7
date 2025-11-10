@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDCCS Pharmacy - Inventory Management</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Jura:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ✅ Modern blue gradient modal design */
+        .modal-container {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 45px;
+            width: 450px;
+            max-width: 95%;
+            box-shadow: 0 8px 25px rgba(0, 90, 255, 0.15);
+            position: relative;
+            animation: fadeInScale 0.25s ease-in-out;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        #modal-title {
+            text-align: center;
+            color: #007bff;
+            font-family: 'Jura', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        /* Specific title for the Edit Modal */
+        #edit-modal-title {
+            text-align: center;
+            color: #007bff;
+            font-family: 'Jura', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .modal-form input, 
+        .modal-form select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal-form input:focus, 
+        .modal-form select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+        }
+
+        .modal-form small.helper-text {
+            color: #555;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .submit-btn-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .modal-submit-btn {
+            background: linear-gradient(135deg, #007bff, #00aaff);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-submit-btn:hover {
+            background: linear-gradient(135deg, #0062d1, #0095ff);
+            transform: scale(1.03);
+        }
+
+        .delete-btn {
+            background: #ff4d4d;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            background: #d93030;
+            transform: scale(1.03);
+        }
+
+        .top-right-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .top-right-close-btn:hover {
+            color: #ff4d4d;
+            transform: scale(1.1);
+        }
+
+        /* Make + Add New Product button pop */
+        #add-product-btn {
+            background: linear-gradient(135deg, #007bff, #00aaff);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        #add-product-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 12px rgba(0, 123, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div>
+                <h2>JDCCS PHARMACY</h2>
+                <a href="#dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="pos_checkout.html"><i class="fas fa-shopping-cart"></i> POS</a>
+                <a href="inventory_list.html" class="active"><i class="fas fa-boxes"></i> Inventory</a> 
+            </div>
+
+            <a href="login_form.html" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+
+        <div class="content">
+            <div class="header">
+                <h1>Inventory Management</h1>
+            </div>
+
+            <div class="inventory-list-panel">
+                
+                <div class="list-controls-row">
+                    <input type="text" id="inventory-search" class="search-input" placeholder="Search Product Name">
+                    
+                    <select id="status-filter" class="status-dropdown" onchange="applyFilter()">
+                        <option value="all">ALL STATUS</option>
+                        <option value="in-stock">In Stock</option>
+                        <option value="low-stock">Low Stock</option>
+                        <option value="out-of-stock">Out of Stock</option>
+                    </select>
+
+                    <button id="add-product-btn" onclick="showRegistrationModal()">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                </div>
+
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th class="med-name-col">MEDICINE NAME</th>
+                            <th class="data-col">PRICE</th>
+                            <th class="data-col">STOCK</th>
+                            <th class="data-col">EXPIRATION DATE</th>
+                            <th class="data-col">STATUS</th>
+                            <th class="action-col-head">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        <tr>
+                            <td colspan="6" id="empty-inventory-message" style="text-align: center; color: #777; padding: 30px;">
+                                No products found. Click 'Add New Product' to begin stocking inventory.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="registration-modal" class="modal-container" onclick="closeModalOutside(event, 'registration')">
+        <div class="modal-content-wrapper">
+            <h2 id="modal-title"><i class="fas fa-capsules"></i> Add New Medicine</h2> 
+            
+            <form id="product-registration-form" class="modal-form">
+                <input type="hidden" id="current-edit-index" value=""> 
+
+                <div class="form-group full-width-group">
+                    <input type="text" id="product-name" name="productName" placeholder="Medicine Name (Required)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="unit-price" name="unitPrice" step="0.01" min="0.1" placeholder="Price (₱) (Required)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="initial-stock" name="initialStock" min="1" placeholder="Stock Quantity (Required)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" id="expiration-date" name="expirationDate" required>
+                    <small class="helper-text" id="exp-date-error" style="color: red; display: none;">
+                        Expiration date must be in the future to register new stock.
+                    </small>
+                    <small class="helper-text">Ensure expiration date is valid before adding stock.</small>
+                </div>
+
+                <div class="form-group">
+                    <select id="supplier" name="supplier" required>
+                        <option value="">Select Supplier (Required)</option>
+                        <option value="supplier_a">Supplier A</option>
+                        <option value="supplier_b">Supplier B</option>
+                    </select>
+                </div>
+
+                <input type="hidden" name="productId" value="[AUTOGENERATED_ID_HERE]">
+                <input type="hidden" name="lastModifiedUser" value="anonymous_staff">
+                
+                <div class="submit-btn-wrapper full-width-group edit-button-group">
+                    <button type="submit" id="modal-save-btn" class="modal-submit-btn">
+                        <i class="fas fa-save"></i> Save Medicine
+                    </button>
+                </div>
+            </form>
+
+            <button onclick="hideRegistrationModal()" class="close-btn top-right-close-btn">&times;</button>
+        </div>
+    </div>
+    
+    <div id="edit-modal" class="modal-container" onclick="closeModalOutside(event, 'edit')">
+        <div class="modal-content-wrapper">
+            <h2 id="edit-modal-title"><i class="fas fa-edit"></i> Edit Existing Medicine</h2> 
+            
+            <form id="product-edit-form" class="modal-form">
+                <input type="hidden" id="edit-item-index"> 
+
+                <div class="form-group full-width-group">
+                    <input type="text" id="edit-product-name" name="productName" placeholder="Medicine Name (Required)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="edit-unit-price" name="unitPrice" step="0.01" min="0.1" placeholder="Price (₱) (Required)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="number" id="edit-initial-stock" name="initialStock" min="0" placeholder="Stock Quantity (Required)" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" id="edit-expiration-date" name="expirationDate" required>
+                    <small class="helper-text">Update expiration date if necessary.</small>
+                </div>
+
+                <div class="form-group">
+                    <select id="edit-supplier" name="supplier" required>
+                        <option value="">Select Supplier (Required)</option>
+                        <option value="supplier_a">Supplier A</option>
+                        <option value="supplier_b">Supplier B</option>
+                    </select>
+                </div>
+
+                <div class="submit-btn-wrapper full-width-group">
+                    <button type="button" id="modal-delete-btn" onclick="deleteProductFromEditScreen()" class="delete-btn">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    
+                    <button type="submit" id="modal-update-btn" class="modal-submit-btn">
+                        <i class="fas fa-sync"></i> Update Medicine
+                    </button>
+                </div>
+            </form>
+
+            <button onclick="hideEditModal()" class="close-btn top-right-close-btn">&times;</button>
+        </div>
+    </div>
+
+
+    <script src="../js/product_registration_modal.js"></script>
+</body>
+</html>
